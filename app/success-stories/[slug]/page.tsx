@@ -72,6 +72,9 @@ export default async function StoryPage({
             <h1 className="mt-3 text-balance text-3xl font-semibold tracking-tight md:text-4xl">
               {story.title}
             </h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              This example combines details from common Texas homeowner situations.
+            </p>
             <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
               {story.homeowner}
             </p>

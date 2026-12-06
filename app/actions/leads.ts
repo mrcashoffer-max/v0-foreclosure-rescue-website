@@ -1,6 +1,7 @@
 "use server"
 
 import { saveAndDeliverLead } from "@/lib/lead-delivery"
+import { isValidPhone, phoneHint } from "@/lib/phone"
 import { site } from "@/lib/site"
 
 export type LeadState = {
@@ -29,6 +30,8 @@ export async function submitLead(
   if (!name || !phone || !email || !address) {
     return { ok: false, message: "Please fill in your name, phone, email, and property address." }
   }
+
+  if (!isValidPhone(phone)) return { ok: false, message: phoneHint }
 
   if (!isValidEmail(email)) {
     return { ok: false, message: "Please enter a valid email address." }

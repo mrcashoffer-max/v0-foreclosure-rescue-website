@@ -31,8 +31,8 @@ export const professionals: Professional[] = [
       "A licensed bankruptcy attorney can advise whether filing is right for you and, if so, file to trigger an automatic stay that halts the sale while you repay arrears over a court-approved plan.",
     howToFind:
       "Look for a licensed Texas attorney who focuses on consumer bankruptcy. Your state bar association's referral service is a reliable starting point.",
-    resourceLabel: "State Bar of Texas lawyer referral",
-    resourceHref: "https://www.texasbar.com/",
+    resourceLabel: "Find a Texas lawyer through the State Bar",
+    resourceHref: "https://www.texasbar.com/AM/Template.cfm?Section=LRIS_Online_Referral_Form",
   },
   {
     slug: "real-estate-attorney",
@@ -43,8 +43,8 @@ export const professionals: Professional[] = [
       "A real estate attorney reviews contracts, explains the fine print, and protects your interests before you sign — essential for any non-traditional transaction.",
     howToFind:
       "Choose a Texas-licensed attorney experienced in residential real estate transactions. Never rely solely on the other party's paperwork.",
-    resourceLabel: "State Bar of Texas lawyer referral",
-    resourceHref: "https://www.texasbar.com/",
+    resourceLabel: "Find a Texas lawyer through the State Bar",
+    resourceHref: "https://www.texasbar.com/AM/Template.cfm?Section=LRIS_Online_Referral_Form",
   },
   {
     slug: "estate-attorney",
@@ -55,8 +55,8 @@ export const professionals: Professional[] = [
       "An estate attorney clarifies who has legal authority to act, guides you through probate, and helps the family make decisions about an inherited property with a mortgage.",
     howToFind:
       "Seek a Texas attorney who handles probate and estate administration, especially if multiple heirs are involved.",
-    resourceLabel: "State Bar of Texas lawyer referral",
-    resourceHref: "https://www.texasbar.com/",
+    resourceLabel: "Find a Texas lawyer through the State Bar",
+    resourceHref: "https://www.texasbar.com/AM/Template.cfm?Section=LRIS_Online_Referral_Form",
   },
   {
     slug: "title-company",

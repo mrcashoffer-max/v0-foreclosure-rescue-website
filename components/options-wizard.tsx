@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState, useTransition } from "react"
+import { useEffect, useMemo, useRef, useState, useTransition } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -55,7 +55,12 @@ export function OptionsWizard({ source = "options-wizard" }: { source?: string }
   const [contact, setContact] = useState({ name: "", phone: "", email: "", address: "", county: "" })
   const [showDetails, setShowDetails] = useState(false)
   const [details, setDetails] = useState({ balance: "", lender: "", payment: "" })
-  const [submitted, setSubmitted] = useState(false)
+  const [delivered, setDelivered] = useState<{ answers: string; timeframe?: string } | null>(null)
+  const [confirmation, setConfirmation] = useState("")
+  const transitionTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => {
+    if (transitionTimer.current !== null) clearTimeout(transitionTimer.current)
+  }, [])
 
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState("")
@@ -76,34 +81,47 @@ export function OptionsWizard({ source = "options-wizard" }: { source?: string }
 
   const progress = phase === "intro" ? 5 : phase === "questions" ? ((step + 1) / total) * 95 : 100
 
-  function advance() {
+  const answerSnapshot = JSON.stringify({ ...finderAnswers, challenges: [...challenges].sort() })
+  const hasUpdates = delivered !== null && delivered.answers !== answerSnapshot
+
+  function advance(answers = single) {
+    if (transitionTimer.current !== null) return
     setAwaitingDate(false)
-    setTimeout(() => {
-      if (step < total - 1) setStep((s) => s + 1)
+    transitionTimer.current = setTimeout(() => {
+      transitionTimer.current = null
+      if (step < total - 1) {
+        setStep(step + 1)
+        return
+      }
+      const missing = finderQuestions.findIndex((q) =>
+        q.multi ? challenges.length === 0 : !answers[q.id],
+      )
+      if (missing >= 0) setStep(missing)
       else setPhase("results")
-    }, 160)
+    }, 250)
   }
 
   function chooseSingle(id: string, value: string) {
-    setSingle((prev) => {
-      const next = { ...prev, [id]: value }
-      if (id === "stage" && !current?.datePickerFor?.includes(value)) delete next.saleDate
-      return next
-    })
+    if (transitionTimer.current !== null) return
+    const next = { ...single, [id]: value }
+    if (id === "stage" && !current?.datePickerFor?.includes(value)) delete next.saleDate
+    setSingle(next)
     if (current?.datePickerFor?.includes(value)) {
       setAwaitingDate(true)
       return
     }
-    advance()
+    advance(next)
   }
 
   function toggleChallenge(value: string) {
+    if (transitionTimer.current !== null) return
     setChallenges((prev) =>
       prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value],
     )
   }
 
   function goBack() {
+    if (transitionTimer.current !== null || isPending) return
     setError("")
     if (awaitingDate) {
       setAwaitingDate(false)
@@ -145,8 +163,12 @@ export function OptionsWizard({ source = "options-wizard" }: { source?: string }
         recommendations: analysis.ranked.map((r) => r.slug),
       })
       if (res.ok) {
-        setSubmitted(true)
-        toast.success("Your personalized action plan is ready below.")
+        const message = delivered && delivered.timeframe !== single.timeframe
+          ? "Chris has your updated timeline."
+          : "Chris has your updated answers."
+        setConfirmation(delivered ? message : "")
+        setDelivered({ answers: answerSnapshot, timeframe: single.timeframe })
+        toast.success(delivered ? message : "Your personalized action plan is ready below.")
       } else {
         setError(res.message)
         toast.error(res.message)
@@ -222,9 +244,11 @@ export function OptionsWizard({ source = "options-wizard" }: { source?: string }
                     <button
                       key={opt.value}
                       type="button"
-                      onClick={() =>
-                        isMulti ? toggleChallenge(opt.value) : chooseSingle(current.id, opt.value)
-                      }
+                      onClick={(event) => {
+                        if (event.detail > 1) return
+                        if (isMulti) toggleChallenge(opt.value)
+                        else chooseSingle(current.id, opt.value)
+                      }}
                       aria-pressed={selected}
                       className={`group flex items-center justify-between gap-4 rounded-2xl border p-4 text-left transition-all ${
                         selected
@@ -254,7 +278,7 @@ export function OptionsWizard({ source = "options-wizard" }: { source?: string }
               </div>
 
               {isMulti && (
-                <Button onClick={advance} disabled={!canContinueMulti}>
+                <Button onClick={() => advance()} disabled={!canContinueMulti}>
                   Continue
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Button>
@@ -277,14 +301,14 @@ export function OptionsWizard({ source = "options-wizard" }: { source?: string }
                       onChange={(e) => setSingle((prev) => ({ ...prev, saleDate: e.target.value }))}
                       className="sm:flex-1"
                     />
-                    <Button onClick={advance} className="shrink-0">
+                    <Button onClick={() => advance()} className="shrink-0">
                       Continue
                       <ArrowRight className="size-4" aria-hidden="true" />
                     </Button>
                   </div>
                   <button
                     type="button"
-                    onClick={advance}
+                    onClick={() => advance()}
                     className="self-start text-xs font-medium text-primary hover:underline"
                   >
                     I don&apos;t know the date — continue
@@ -293,7 +317,7 @@ export function OptionsWizard({ source = "options-wizard" }: { source?: string }
               )}
 
               <div className="flex items-center justify-between pt-2">
-                <Button variant="ghost" size="sm" onClick={goBack}>
+                <Button variant="ghost" size="sm" onClick={goBack} disabled={isPending}>
                   <ArrowLeft className="size-4" aria-hidden="true" />
                   Back
                 </Button>
@@ -318,6 +342,16 @@ export function OptionsWizard({ source = "options-wizard" }: { source?: string }
                   We&apos;ve analyzed your situation
                 </h2>
               </div>
+
+              {hasUpdates && (
+                <div className="grid gap-2">
+                  <Button onClick={unlockPlan} disabled={isPending}>
+                    {isPending ? "Sending updated answers…" : "Send updated answers to Chris"}
+                  </Button>
+                  {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+                </div>
+              )}
+              {!hasUpdates && confirmation && <p role="status" className="text-sm font-medium">{confirmation}</p>}
 
               {/* Situation summary — reflect their story back before advising */}
               <div className="flex flex-col gap-3 rounded-2xl border border-border bg-secondary/40 p-5">
@@ -486,7 +520,7 @@ export function OptionsWizard({ source = "options-wizard" }: { source?: string }
               )}
 
               {/* Continue the analysis — additional personalized guidance */}
-              {!submitted ? (
+              {!delivered ? (
                 <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5">
                   <div className="flex flex-col gap-2">
                     <h3 className="flex items-center gap-2 font-semibold text-card-foreground">
@@ -741,7 +775,7 @@ export function OptionsWizard({ source = "options-wizard" }: { source?: string }
               </p>
 
               <div className="flex justify-center">
-                <Button variant="ghost" size="sm" onClick={goBack}>
+                <Button variant="ghost" size="sm" onClick={goBack} disabled={isPending}>
                   <ArrowLeft className="size-4" aria-hidden="true" />
                   Back to questions
                 </Button>

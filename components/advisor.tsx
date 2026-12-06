@@ -47,7 +47,7 @@ export function Advisor() {
           </div>
           <div className="pt-1">
             <Button render={<a href="#consultation" />} nativeButton={false} size="lg">
-              Schedule a confidential call
+              Request a confidential callback
             </Button>
           </div>
         </div>

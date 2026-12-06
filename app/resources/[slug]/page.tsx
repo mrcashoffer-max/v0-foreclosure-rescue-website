@@ -4,6 +4,7 @@ import Link from "next/link"
 import { resources, getResource } from "@/lib/resources"
 import { getGuide } from "@/lib/guides"
 import { CtaBanner } from "@/components/cta-banner"
+import { PrintChecklist } from "@/components/print-checklist"
 import { Button } from "@/components/ui/button"
 import { CheckCircle2, ArrowLeft, ArrowRight } from "lucide-react"
 
@@ -40,10 +41,10 @@ export default async function ResourceDetailPage({
 
   return (
     <>
-      <article className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+      <article className="print-checklist mx-auto max-w-3xl px-4 py-12 sm:py-16">
         <Link
           href="/resources"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
+          className="print:hidden inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           All resources
@@ -59,6 +60,7 @@ export default async function ResourceDetailPage({
           <p className="text-pretty text-lg leading-relaxed text-muted-foreground">
             {resource.intro}
           </p>
+          <PrintChecklist />
         </div>
 
         <div className="mt-10 flex flex-col gap-8">
@@ -86,7 +88,7 @@ export default async function ResourceDetailPage({
         </div>
 
         {relatedGuides.length > 0 && (
-          <div className="mt-12 border-t border-border pt-8">
+          <div className="print:hidden mt-12 border-t border-border pt-8">
             <h2 className="text-lg font-semibold text-foreground">Related guides</h2>
             <div className="mt-4 flex flex-col gap-3">
               {relatedGuides.map((guide) => (
@@ -106,7 +108,7 @@ export default async function ResourceDetailPage({
           </div>
         )}
 
-        <div className="mt-10 flex flex-col gap-3 rounded-2xl bg-secondary/50 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="print:hidden mt-10 flex flex-col gap-3 rounded-2xl bg-secondary/50 p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-pretty font-medium text-foreground">
             Want a personalized set of next steps?
           </p>

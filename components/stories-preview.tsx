@@ -11,7 +11,7 @@ export function StoriesPreview() {
       <div className="mx-auto max-w-6xl px-4">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
-            <p className="text-sm font-medium text-primary">Real outcomes</p>
+            <p className="text-sm font-medium text-primary">Example homeowner situations</p>
             <h2 className="mt-2 text-pretty text-3xl font-semibold tracking-tight md:text-4xl">
               Families who found a way forward
             </h2>

@@ -1,7 +1,7 @@
 "use client"
 
-import { useActionState, useEffect, useRef } from "react"
-import { useFormStatus } from "react-dom"
+import { startTransition, useActionState, useEffect, useState } from "react"
+import { isValidPhone, phoneHint } from "@/lib/phone"
 import { submitLead, type LeadState } from "@/app/actions/leads"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -13,24 +13,14 @@ import { site } from "@/lib/site"
 
 const initialState: LeadState = { ok: false, message: "" }
 
-function SubmitButton() {
-  const { pending } = useFormStatus()
-  return (
-    <Button type="submit" size="lg" className="w-full text-base" disabled={pending}>
-      {pending ? "Sending..." : "Request my free consultation"}
-    </Button>
-  )
-}
-
 export function LeadForm({ source = "website" }: { source?: string }) {
-  const [state, formAction] = useActionState(submitLead, initialState)
-  const formRef = useRef<HTMLFormElement>(null)
+  const [state, formAction, pending] = useActionState(submitLead, initialState)
+  const [phoneError, setPhoneError] = useState(false)
 
   useEffect(() => {
     if (state.message) {
       if (state.ok) {
         toast.success(state.message)
-        formRef.current?.reset()
       } else {
         toast.error(state.message)
       }
@@ -54,7 +44,23 @@ export function LeadForm({ source = "website" }: { source?: string }) {
   }
 
   return (
-    <form ref={formRef} action={formAction} className="flex flex-col gap-4">
+    <form
+      action={formAction}
+      onSubmit={(event) => {
+        event.preventDefault()
+        if (pending) return
+        const form = event.currentTarget
+        const data = new FormData(form)
+        if (!isValidPhone(String(data.get("phone") ?? ""))) {
+          setPhoneError(true)
+          form.querySelector<HTMLInputElement>("#phone")?.focus()
+          return
+        }
+        // Dispatch without a native form reset so a delivery failure preserves every field.
+        startTransition(() => formAction(data))
+      }}
+      className="flex flex-col gap-4"
+    >
       <input type="hidden" name="source" value={source} />
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
@@ -70,7 +76,13 @@ export function LeadForm({ source = "website" }: { source?: string }) {
             placeholder="(469) 555-0100"
             required
             autoComplete="tel"
+            aria-invalid={phoneError || undefined}
+            aria-describedby={phoneError ? "phone-error" : undefined}
+            onChange={(event) => {
+              if (phoneError && isValidPhone(event.target.value)) setPhoneError(false)
+            }}
           />
+          {phoneError && <p id="phone-error" role="alert" className="text-sm text-destructive">{phoneHint}</p>}
         </div>
       </div>
       <div className="flex flex-col gap-2">
@@ -137,7 +149,10 @@ export function LeadForm({ source = "website" }: { source?: string }) {
           placeholder="How far behind are you? Have you received any notices from your lender?"
         />
       </div>
-      <SubmitButton />
+      {state.message && <p role="alert" className="text-sm text-destructive">{state.message}</p>}
+      <Button type="submit" size="lg" className="w-full text-base" disabled={pending}>
+        {pending ? "Sending..." : "Request my free consultation"}
+      </Button>
       <p className="flex items-center justify-center gap-2 text-center text-xs text-muted-foreground">
         <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
         <span>
