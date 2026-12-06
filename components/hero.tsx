@@ -18,10 +18,13 @@ export function Hero() {
             Understand every option. Make the right decision.
           </h1>
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            Foreclosure is one of the biggest financial decisions a family can face — and you
-            deserve to understand every path before you choose. Keeping your home is often the right
-            answer. In two minutes, see the options that fit your situation, then talk with a
-            specialist who has guided Texas families for two decades.
+            I’m{" "}
+            <Link href="/about" className="font-medium text-foreground underline underline-offset-4">
+              {site.specialist}
+            </Link>
+            , a Texas real estate investor. I help homeowners understand their choices, including
+            ways to stay in their homes. If you decide to sell, I may offer to buy your home.
+            Start with the free options finder to see which paths fit your situation.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button render={<Link href="/options" />} nativeButton={false} size="lg" className="text-base">

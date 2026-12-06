@@ -640,7 +640,12 @@ export function OptionsWizard({ source = "options-wizard" }: { source?: string }
                   </Button>
                   <p className="flex items-center justify-center gap-2 text-center text-xs text-muted-foreground">
                     <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
-                    100% confidential. We never sell your information.
+                    <span>
+                      We never sell your information.{" "}
+                      <a className="underline underline-offset-2" href={site.privacyPolicyUrl} target="_blank" rel="noopener noreferrer">
+                        Privacy policy (opens in a new tab)
+                      </a>
+                    </span>
                   </p>
                 </div>
               ) : (

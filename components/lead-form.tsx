@@ -140,7 +140,12 @@ export function LeadForm({ source = "website" }: { source?: string }) {
       <SubmitButton />
       <p className="flex items-center justify-center gap-2 text-center text-xs text-muted-foreground">
         <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
-        100% confidential. No obligation. We never sell your information.
+        <span>
+          No obligation. We never sell your information.{" "}
+          <a className="underline underline-offset-2" href={site.privacyPolicyUrl} target="_blank" rel="noopener noreferrer">
+            Privacy policy (opens in a new tab)
+          </a>
+        </span>
       </p>
     </form>
   )

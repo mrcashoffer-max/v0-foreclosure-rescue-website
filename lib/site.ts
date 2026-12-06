@@ -4,6 +4,7 @@ export const site = {
   phoneHref: "tel:+14699081986",
   email: "chris@homerescuetx.com",
   specialist: "Chris Scott",
+  privacyPolicyUrl: "https://www.homerescuetx.com/privacy-policy",
   serviceArea: "Dallas–Fort Worth & across Texas",
 }
 
