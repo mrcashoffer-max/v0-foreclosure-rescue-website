@@ -1,6 +1,6 @@
 "use server"
 
-import { getPool } from "@/lib/db"
+import { saveAndDeliverLead } from "@/lib/lead-delivery"
 import { site } from "@/lib/site"
 
 export type LeadState = {
@@ -35,8 +35,11 @@ export async function submitLead(
   }
 
   try {
-    const pool = getPool()
-    await pool.query(
+    await saveAndDeliverLead(
+      {
+        name, phone, email, address, form: "Consultation",
+        details: { County: county, "Auction date": auctionDate, Goal: goal, Situation: situation },
+      },
       `INSERT INTO leads (name, phone, email, address, county, auction_date, goal, situation, source, lead_type)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'consultation')`,
       [
@@ -103,8 +106,16 @@ export async function submitWizardLead(input: {
   }
 
   try {
-    const pool = getPool()
-    await pool.query(
+    await saveAndDeliverLead(
+      {
+        name, phone, email, address, form: "Options Finder",
+        details: {
+          ...input.quizData,
+          County: county,
+          "Auction date": auctionDate,
+          Recommendations: input.recommendations.join(", "),
+        },
+      },
       `INSERT INTO leads (name, phone, email, address, county, auction_date, goal, source, lead_type, quiz_data, recommendations)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'wizard', $9, $10)`,
       [
