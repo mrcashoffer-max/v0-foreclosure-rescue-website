@@ -1,81 +1,69 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { ArrowRight, CalendarClock, House, MessageCircle, Phone, Signpost, Wallet } from "lucide-react"
 import { site } from "@/lib/site"
-import { options } from "@/lib/options"
-import { ShieldCheck, Phone, Sparkles, ArrowRight } from "lucide-react"
+import { Introduction } from "@/components/introduction"
+
+const paths = [
+  { title: "I want to keep my home", href: "/options#keep", icon: House },
+  { title: "I want to sell and protect my equity", href: "#proceeds", icon: Wallet },
+  { title: "My auction is coming up", href: "/auction", icon: CalendarClock },
+  { title: "I don’t know where to start", href: "/options#finder", icon: Signpost },
+]
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden border-b border-border">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-2 lg:gap-16 lg:py-24">
-        <div className="flex flex-col gap-6">
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
-            <ShieldCheck className="size-3.5 text-primary" aria-hidden="true" />
-            The Texas homeowner decision platform
-          </span>
-          <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            Understand every option. Make the right decision.
-          </h1>
-          <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            I’m{" "}
-            <Link href="/about" className="font-medium text-foreground underline underline-offset-4">
-              {site.specialist}
-            </Link>
-            , a Texas real estate investor. I help homeowners understand their choices, including
-            ways to stay in their homes. If you decide to sell, I may offer to buy your home.
-            Start with the free options finder to see which paths fit your situation.
-          </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Button render={<Link href="/options" />} nativeButton={false} size="lg" className="text-base">
-              <Sparkles className="size-4" aria-hidden="true" />
-              Explore my options
-            </Button>
-            <Button
-              render={<a href={site.phoneHref} />}
-              nativeButton={false}
-              size="lg"
-              variant="outline"
-              className="text-base"
-            >
-              <Phone className="size-4" aria-hidden="true" />
-              Call {site.phone}
-            </Button>
-          </div>
-          <dl className="grid max-w-md grid-cols-3 gap-4 pt-4">
-            {[
-              { value: "20+", label: "Years helping Texans" },
-              { value: `${options.length}`, label: "Options explained clearly" },
-              { value: "100%", label: "Free & confidential" },
-            ].map((stat) => (
-              <div key={stat.label} className="flex flex-col gap-1">
-                <dt className="text-2xl font-semibold text-foreground">{stat.value}</dt>
-                <dd className="text-xs leading-snug text-muted-foreground">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
+    <section id="top" className="border-b border-border">
+      <Link href="/auction" className="block bg-amber-100/80 text-amber-950 hover:bg-amber-100">
+        <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 px-4 py-3 text-sm">
+          <CalendarClock aria-hidden className="size-5 shrink-0" />
+          <span>Have an auction date? <strong className="underline underline-offset-4">See what to do today</strong></span>
+          <ArrowRight aria-hidden className="size-4 shrink-0" />
         </div>
-
-        <div className="lg:pl-4">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-border shadow-sm">
-            <Image
-              src="/texas-home-hero.png"
-              alt="A welcoming Texas home at golden hour"
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
+      </Link>
+      <div className="mx-auto grid max-w-6xl items-center gap-7 px-5 py-8 md:grid-cols-[1.35fr_1fr] md:gap-10 md:py-14 lg:gap-16">
+        <div>
+          <h1 className="text-balance text-[2.2rem] leading-[1.07] font-semibold tracking-tight sm:text-5xl lg:text-[3.55rem]">
+            Facing foreclosure in Texas? <span className="text-primary">You may still have time and options.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed">
+            Whether you’re hoping to stay or wondering where you’d go next, you can start
+            with one question, even if you haven’t opened every letter yet.
+          </p>
+          <div id="advisor" className="mt-5 flex scroll-mt-24 items-center gap-3">
+            <Image src="/chris-scott.png" alt="Chris Scott" width={60} height={60}
+              className="size-15 rounded-full object-cover md:hidden" priority />
+            <p className="max-w-lg text-pretty leading-relaxed text-muted-foreground">
+              I’m <Link href="/about" className="font-semibold text-foreground underline underline-offset-4">Chris Scott</Link>,
+              a Texas real estate investor. I’ll help you explore ways to stay or sell.
+              If you decide to sell, I may offer to buy your home.
+            </p>
           </div>
-          <Link
-            href="/guides/texas-foreclosure-timeline"
-            className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-secondary/50"
-          >
-            <span className="text-sm text-card-foreground">
-              <span className="font-medium">New here?</span> Start with how the Texas timeline works.
-            </span>
-            <ArrowRight className="size-4 shrink-0 text-primary" aria-hidden="true" />
-          </Link>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href="/options#finder" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 font-medium text-white hover:bg-teal-800">
+              Show me my options <ArrowRight className="size-4" aria-hidden />
+            </Link>
+            <a href={site.phoneHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 font-medium hover:bg-secondary">
+              <Phone className="size-4 text-primary" aria-hidden /> Talk to Chris privately
+            </a>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium text-primary">
+            <a href={site.smsHref} className="inline-flex items-center gap-2 hover:underline"><MessageCircle className="size-4" aria-hidden /> Text Chris</a>
+            <a href="#consultation" className="underline underline-offset-4">Request a callback</a>
+          </div>
+        </div>
+        <Introduction />
+      </div>
+      <div className="mx-auto max-w-6xl px-5 pb-10">
+        <h2 className="mb-4 text-2xl font-semibold tracking-tight">What matters most to you right now?</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {paths.map(({ title, href, icon: Icon }) => (
+            <Link key={href} href={href} className="group flex items-center gap-3 rounded-2xl border border-border bg-card p-4 font-medium transition-colors hover:border-primary hover:bg-teal-50/60">
+              <Icon aria-hidden className="size-6 shrink-0 text-primary" />
+              {title}
+              <ArrowRight aria-hidden className="ml-auto size-4 shrink-0 text-primary" />
+            </Link>
+          ))}
         </div>
       </div>
     </section>

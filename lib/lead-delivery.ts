@@ -32,8 +32,8 @@ async function deliverContact(intake: Intake) {
     },
     body: JSON.stringify({
       locationId,
-      name: intake.name,
-      email: intake.email,
+      ...(intake.email ? { name: intake.name } : { firstName: intake.name }),
+      email: intake.email || undefined,
       phone: intake.phone,
       address1: intake.address || undefined,
       source,

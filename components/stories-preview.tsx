@@ -13,11 +13,11 @@ export function StoriesPreview() {
           <div className="max-w-xl">
             <p className="text-sm font-medium text-primary">Example homeowner situations</p>
             <h2 className="mt-2 text-pretty text-3xl font-semibold tracking-tight md:text-4xl">
-              Families who found a way forward
+              How different choices could play out
             </h2>
             <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-              Every situation is different, but no one has to face it alone. These stories show what
-              becomes possible when you know your options.
+              These examples combine common situations. Use them to think through your own questions,
+              costs and deadlines.
             </p>
           </div>
           <Link

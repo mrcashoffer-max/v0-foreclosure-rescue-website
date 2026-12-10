@@ -27,21 +27,34 @@ export async function submitLead(
   const situation = String(formData.get("situation") ?? "").trim()
   const source = String(formData.get("source") ?? "website").trim()
 
-  if (!name || !phone || !email || !address) {
+  const preference = String(formData.get("preference") ?? "")
+  const shortForm = source === "auction" || (source === "final-cta" && !email && !address)
+  if (shortForm && preference !== "Call" && preference !== "Text") {
+    return { ok: false, message: "Please choose a call or a text." }
+  }
+  if (!name || !phone) {
+    return { ok: false, message: "Please enter your first name and phone number." }
+  }
+  if (!shortForm && (!email || !address)) {
     return { ok: false, message: "Please fill in your name, phone, email, and property address." }
   }
 
   if (!isValidPhone(phone)) return { ok: false, message: phoneHint }
 
-  if (!isValidEmail(email)) {
+  if (email && !isValidEmail(email)) {
     return { ok: false, message: "Please enter a valid email address." }
   }
 
+  const context = source === "auction" ? "Auction scheduled" : ""
+  const notes = [context, preference && `Preferred contact: ${preference}`, situation].filter(Boolean).join("\n")
   try {
     await saveAndDeliverLead(
       {
         name, phone, email, address, form: "Consultation",
-        details: { County: county, "Auction date": auctionDate, Goal: goal, Situation: situation },
+        details: {
+          Priority: context, "Auction date": auctionDate, "Preferred contact": preference,
+          County: county, Goal: goal, Situation: situation,
+        },
       },
       `INSERT INTO leads (name, phone, email, address, county, auction_date, goal, situation, source, lead_type)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'consultation')`,
@@ -53,13 +66,15 @@ export async function submitLead(
         county || null,
         auctionDate || null,
         goal || null,
-        situation || null,
+        notes || null,
         source || null,
       ],
     )
     return {
       ok: true,
-      message: "Thank you. A foreclosure specialist will reach out to you shortly.",
+      message: preference === "Text"
+        ? "Thank you. We received your request for a text reply."
+        : "Thank you. We received your request for a phone call.",
     }
   } catch (error) {
     console.log("[v0] submitLead error:", error instanceof Error ? error.message : error)

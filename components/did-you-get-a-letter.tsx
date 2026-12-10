@@ -14,10 +14,9 @@ export function DidYouGetALetter() {
           </h2>
         </div>
         <p className="text-pretty leading-relaxed text-muted-foreground">
-          Then you&apos;re in the right place — this is really us. We reach out to Texas homeowners
-          who may be facing foreclosure because most people don&apos;t realize how many options they
-          still have. There&apos;s no obligation and nothing to sign. Look around, or reach out when
-          you&apos;re ready. You&apos;re always in control of the conversation.
+          If hearing from a stranger about your home felt unsettling, I understand. You can ask
+          me how I found your information, tell me you want to stay, or ask me to stop contacting
+          you. You don’t owe me an explanation.
         </p>
         <div className="flex flex-col gap-2 border-t border-border pt-4 text-sm sm:flex-row sm:items-center sm:gap-6">
           <span className="font-medium text-foreground">Reach Chris directly:</span>

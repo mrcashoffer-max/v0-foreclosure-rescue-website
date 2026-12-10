@@ -30,12 +30,12 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
           {mainNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="rounded-md px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
               {item.label}
             </Link>
@@ -45,10 +45,11 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <a
             href={site.phoneHref}
-            className="hidden items-center gap-2 text-sm font-medium text-foreground md:flex"
+            className="flex items-center gap-2 text-sm font-medium text-foreground"
           >
             <Phone className="size-4 text-primary" aria-hidden="true" />
-            {site.phone}
+            <span className="md:hidden">Call</span>
+            <span className="hidden md:inline">{site.phone}</span>
           </a>
           <Button
             render={<Link href="/options" />}
@@ -65,7 +66,7 @@ export function SiteHeader() {
                 <Button
                   variant="outline"
                   size="icon-sm"
-                  className="lg:hidden"
+                  className="xl:hidden"
                   aria-label="Open menu"
                 />
               }

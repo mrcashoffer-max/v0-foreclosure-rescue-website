@@ -164,9 +164,9 @@ export const resources: Resource[] = [
     title: "Before the Auction Checklist",
     type: "Checklist",
     description:
-      "A sale date is on the calendar. Here's how to keep every remaining option open.",
+      "Questions to ask when a sale date is on the calendar.",
     intro:
-      "Even with a sale date scheduled, you likely still have moves to make. Work top to bottom — several of these can stop a sale right up until the day.",
+      "Confirm the sale status now. Ask what is still possible and get written confirmation of any change. A request for help alone won’t pause the sale.",
     sections: [
       {
         heading: "Confirm the facts",

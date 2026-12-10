@@ -11,13 +11,13 @@ const steps = [
     icon: MessagesSquare,
     step: "Step 2",
     title: "Talk it through",
-    body: "A specialist reviews your answers and reaches out for a free, confidential conversation. We explain each option in plain English and answer your questions.",
+    body: "If you request a conversation, we’ll start with your priorities and any deadlines. You can choose a call or a text.",
   },
   {
     icon: Home,
     step: "Step 3",
     title: "Take the right step",
-    body: "Whether you keep your home or move on with your equity intact, you leave with a clear plan — and someone in your corner to help you follow it.",
+    body: "You decide what comes next. It could be a question for your lender, a conversation with a counselor or a comparison of sale prices.",
   },
 ]
 

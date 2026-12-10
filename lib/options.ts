@@ -26,27 +26,27 @@ export const categoryMeta: Record<
   keep: {
     label: "Keep Your Home",
     description:
-      "Work directly with your lender to cure the default and stay in the home you love.",
+      "Talk with your mortgage company about catching up or making payments more manageable.",
   },
   creative: {
     label: "Creative & Legal Tools",
     description:
-      "Less common tools that can buy time, restructure the debt, or transfer the loan when standard options fall short.",
+      "Compare costs and risks with an independent professional before making a commitment.",
   },
   sell: {
     label: "Sell & Move Forward",
     description:
-      "Protect your equity and your credit by selling on your terms before the auction.",
+      "Compare timing, costs and what might be left after paying debts.",
   },
   tax: {
     label: "Property Tax Solutions",
     description:
-      "Resolve delinquent property taxes and stop a tax sale — through a payment plan, a deferral you may qualify for, or a property tax loan.",
+      "Ask about county payment plans, possible deferrals and the cost of financing overdue taxes.",
   },
   estate: {
     label: "Inherited & Probate",
     description:
-      "For heirs and inherited homes: clear the title and navigate probate first — then choose the path that fits. You often have more time than you think.",
+      "If you inherited a home, ask about ownership and deadlines together. A sale may still be scheduled.",
   },
 }
 
@@ -57,14 +57,14 @@ export const options: ForeclosureOption[] = [
     category: "keep",
     tagline: "Pay the past-due balance in one lump sum",
     summary:
-      "Bring the loan fully current by paying all missed payments, late fees, and legal costs in a single payment before the sale date. This stops the foreclosure and restores your original loan terms.",
+      "Reinstatement means paying the full amount required to bring your loan current. Ask your servicer for a written quote, deadline and instructions. Confirm any change to the sale in writing.",
     bestFor: [
       "You had a temporary hardship that has now passed",
       "You have access to a lump sum (savings, tax refund, family help)",
       "You want to keep your exact current loan terms",
     ],
     advantages: [
-      "Instantly stops the foreclosure and cancels the sale",
+      "May prevent a sale if the servicer accepts the full amount in time",
       "Keeps your original interest rate and loan terms",
       "No long application or approval process",
     ],
@@ -165,7 +165,7 @@ export const options: ForeclosureOption[] = [
     ],
     advantages: [
       "Interest-free — no added interest on the amount advanced",
-      "No immediate repayment; it's due only when you sell or refinance",
+      "Ask when repayment is due, including at sale, refinance or payoff",
       "Leaves your first mortgage terms unchanged",
     ],
     considerations: [
@@ -182,7 +182,7 @@ export const options: ForeclosureOption[] = [
     category: "creative",
     tagline: "A buyer takes over your existing mortgage payments",
     summary:
-      "In a 'subject-to' arrangement, a qualified buyer takes over responsibility for your existing mortgage payments while the loan stays in your name. It can stop the default quickly when you have little or no equity and no time to sell traditionally.",
+      "A buyer takes title and agrees to make payments, but the mortgage stays in your name. Ask an independent attorney about missed payments and whether the lender could demand full repayment.",
     bestFor: [
       "You have little or no equity to sell traditionally",
       "You need the payments handled quickly to stop the default",
@@ -200,8 +200,8 @@ export const options: ForeclosureOption[] = [
     ],
     misconceptions: [
       "\"It transfers the loan out of my name\" — it does not; the loan remains yours until refinanced or paid off.",
-      "\"It's illegal\" — it is a legal, well-established structure when documented properly and transparently.",
-      "\"I lose all control\" — a well-written agreement defines exactly what the buyer must do and protects you.",
+      "A signed agreement alone doesn’t change your obligations to your lender.",
+      "Ask your own attorney what you can do if the buyer misses payments.",
     ],
     nextStep:
       "Only consider this with a reputable buyer and independent legal review. Ask exactly how payments will be verified and what happens if a payment is missed.",
@@ -210,16 +210,16 @@ export const options: ForeclosureOption[] = [
     slug: "chapter-13",
     title: "Chapter 13 Bankruptcy",
     category: "creative",
-    tagline: "Reorganize debt and stop the sale",
+    tagline: "Explore a court-supervised repayment plan",
     summary:
-      "Filing Chapter 13 triggers an automatic stay that immediately halts the foreclosure and lets you repay the past-due balance over a 3–5 year court-approved plan while keeping the home.",
+      "Chapter 13 may pause foreclosure and allow past-due payments to be spread over a court-approved plan. Timing and exceptions matter. Ask a bankruptcy attorney about your specific situation.",
     bestFor: [
       "You have steady income to fund a repayment plan",
       "The auction is imminent and you need to stop it now",
       "You have other debts to reorganize as well",
     ],
     advantages: [
-      "The automatic stay halts the sale immediately",
+      "A stay may temporarily pause a pending sale",
       "Spreads the arrears over a 3–5 year plan",
       "Can address other debts at the same time",
     ],
@@ -260,34 +260,34 @@ export const options: ForeclosureOption[] = [
     slug: "cash-sale",
     title: "Sell to a Cash Buyer",
     category: "sell",
-    tagline: "Fast, certain sale before the auction",
+    tagline: "Compare a cash offer with the time available",
     summary:
-      "Sell the home quickly for cash on a timeline you control. This lets you pay off the mortgage, walk away with your remaining equity, and avoid a foreclosure on your record.",
+      "A cash buyer may be able to close quickly. Check whether the price covers the payoff, other liens and costs, and confirm whether closing can happen before the sale date.",
     bestFor: [
       "You have equity but not enough time or money to catch up",
       "You want certainty and speed before the sale date",
       "You're ready to move on from the home",
     ],
     advantages: [
-      "Fast, reliable closing on your timeline",
-      "No repairs, showings, or financing contingencies",
-      "Preserves remaining equity and avoids foreclosure",
+      "A cash purchase may have fewer financing delays",
+      "Some buyers accept the home as it is",
+      "You may receive proceeds if the price exceeds debts and costs",
     ],
     considerations: [
       "Sale price may be below full retail market value",
-      "Best when the auction is close and time is short",
+      "A signed offer alone doesn’t postpone the auction",
       "Confirm the buyer can truly close on time",
     ],
     nextStep:
-      "Get your reinstatement and payoff figures, then compare any cash offer against your equity so you know exactly what you'd keep.",
+      "Compare written offers after costs. Ask for proof of funds and a realistic closing date.",
   },
   {
     slug: "traditional-sale",
     title: "Traditional Market Sale",
     category: "sell",
-    tagline: "List and sell for maximum equity",
+    tagline: "Compare offers on the open market",
     summary:
-      "If you have enough time before the sale date, listing on the open market can capture the highest price and let you preserve the most equity while avoiding foreclosure.",
+      "Listing may bring more buyers. Ask an agent what price and timeline are realistic, including inspections, financing and closing.",
     bestFor: [
       "You have several weeks or more before the auction",
       "The home shows well or needs only minor work",
@@ -295,8 +295,8 @@ export const options: ForeclosureOption[] = [
     ],
     advantages: [
       "Typically captures the highest sale price",
-      "Preserves the most equity for your family",
-      "Avoids a foreclosure on your credit record",
+      "Competing offers may improve your proceeds",
+      "A completed sale may help you avoid foreclosure if debts are settled in time",
     ],
     considerations: [
       "Takes longer than a cash sale",
@@ -312,7 +312,7 @@ export const options: ForeclosureOption[] = [
     category: "sell",
     tagline: "Sell for less than you owe, with lender approval",
     summary:
-      "If you owe more than the home is worth, your lender may approve a sale for less than the balance. It avoids foreclosure and is generally less damaging to your credit.",
+      "If your home is worth less than you owe, the lender may agree to a lower sale amount. Ask in writing whether you will owe any remaining balance and how the sale will be reported.",
     bestFor: [
       "You owe more than the home is currently worth",
       "You can't afford the payments long term",
@@ -320,7 +320,7 @@ export const options: ForeclosureOption[] = [
     ],
     advantages: [
       "Lets you exit even when you're underwater",
-      "Generally less damaging to credit than foreclosure",
+      "May provide an alternative to foreclosure if approved in time",
       "Lender often covers most selling costs",
     ],
     considerations: [
@@ -394,8 +394,8 @@ export const options: ForeclosureOption[] = [
       "You're ready to move on with less credit damage than foreclosure",
     ],
     advantages: [
-      "Generally less damaging to credit than a completed foreclosure",
-      "Ends the mortgage obligation without an auction",
+      "May avoid an auction if the lender agrees in time",
+      "Ask for a written release of any remaining debt",
       "May include relocation assistance from some lenders",
     ],
     considerations: [
@@ -412,14 +412,14 @@ export const options: ForeclosureOption[] = [
     category: "tax",
     tagline: "A lender pays your taxes; you repay over time",
     summary:
-      "A licensed Texas property tax lender pays your delinquent county taxes in full — stopping penalties, interest, and a tax sale — and you repay them on a fixed schedule. Consider this after checking whether a county plan or deferral fits first.",
+      "A property tax lender may pay overdue taxes in exchange for a loan. Ask your county about payment plans first. Compare total costs and confirm the status of any scheduled sale.",
     bestFor: [
       "Your county taxes are delinquent and penalties are growing",
       "You don't qualify for or can't wait on a county plan",
       "You need the tax debt cleared quickly to stop a tax sale",
     ],
     advantages: [
-      "Pays the county in full and stops penalties and a tax sale fast",
+      "May resolve a delinquent county balance",
       "Fixed, predictable repayment schedule",
       "Approval is based largely on the property, not just credit",
     ],
@@ -462,7 +462,7 @@ export const options: ForeclosureOption[] = [
     category: "estate",
     tagline: "Clear ownership first, then choose your path",
     summary:
-      "When you've inherited a home that's in default, the first step is usually establishing clear legal ownership through probate. Once the title is clear, every other option — keeping the home or selling it — becomes available to you.",
+      "If you inherited a home, check ownership and any sale deadlines promptly with an attorney. Options depend on title, other heirs and the status of the loan.",
     bestFor: [
       "You inherited a home that's behind on payments or taxes",
       "The title is still in a deceased owner's name",
@@ -470,8 +470,8 @@ export const options: ForeclosureOption[] = [
     ],
     advantages: [
       "Establishes your legal right to make decisions about the home",
-      "Unlocks every keep-or-sell option once title is clear",
-      "You often have more time than you'd expect to sort it out",
+      "Helps clarify who can negotiate or sell",
+      "Can help identify documents the servicer needs",
     ],
     considerations: [
       "Probate timelines and requirements vary by situation",

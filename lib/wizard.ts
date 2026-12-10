@@ -523,7 +523,7 @@ export function fitReason(option: ForeclosureOption, a: FinderAnswers): string {
     return "You want to protect your credit — curing the default before a completed foreclosure is what does that."
   }
   if (goal === "equity" && option.category === "sell") {
-    return "You want to access your equity — selling before the auction is what preserves it for you."
+    return "You want to access your equity — compare offers after subtracting your payoff, other debts and selling costs."
   }
   if (goal === "sell" && option.category === "sell") {
     return "Since you'd like to sell ahead of foreclosure, this lets you move on at your own pace."
@@ -545,7 +545,7 @@ export function texasGuidance(a: FinderAnswers): string[] {
   const tips: string[] = []
   if (a.stage === "sale") {
     tips.push(
-      "Texas foreclosure auctions are held on the first Tuesday of the month. Servicers must send a 21-day notice of sale — count your days carefully.",
+      "Check the date on your notice with your servicer or the office handling the sale. Ask for any change in writing.",
     )
   } else {
     tips.push(

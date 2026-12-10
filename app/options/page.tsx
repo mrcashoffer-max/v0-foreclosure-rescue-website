@@ -33,7 +33,8 @@ export default function OptionsPage() {
         </div>
       </section>
 
-      <section className="bg-background py-16">
+      <section id="finder" className="scroll-mt-20 bg-background py-10">
+        <Link className="mx-auto mb-6 block w-fit px-4 text-center font-medium text-primary underline underline-offset-4" href="/auction">Have a sale date? See what to do today</Link>
         <div className="mx-auto max-w-6xl px-4">
           <OptionsWizard />
         </div>
@@ -55,7 +56,8 @@ export default function OptionsPage() {
 
           <div className="mt-12 flex flex-col gap-14">
             {order.map((category) => (
-              <div key={category} className="flex flex-col gap-6">
+              <div key={category} id={category} className="flex scroll-mt-24 flex-col gap-6">
+                {category === "sell" && <Link href="/#proceeds" className="font-medium text-primary underline">Compare a cash offer with a traditional sale</Link>}
                 <div className="flex flex-col gap-1">
                   <h3 className="text-xl font-semibold text-foreground">
                     {categoryMeta[category].label}
