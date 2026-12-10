@@ -18,6 +18,29 @@ const fields = [
 type Field = typeof fields[number][0]
 type Amounts = Partial<Record<Field, string>>
 
+function formatAmount(input: HTMLInputElement, inputType: string) {
+  const raw = input.value
+  const plain = raw.replaceAll(",", "")
+  if (!/^\$?\d{1,14}(?:\.\d{0,2})?$/.test(plain)) return raw
+  if (inputType === "insertFromPaste" && Number.isNaN(amount(raw))) return raw
+
+  const [whole, fraction] = plain.split(".")
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+  const formatted = fraction === undefined ? grouped : grouped + "." + fraction
+  if (formatted === raw) return raw
+
+  // Keep the caret beside the same digits when separators move.
+  const before = raw.slice(0, input.selectionStart ?? raw.length)
+  let caret = before.replaceAll(",", "").length
+  for (let i = 0; i < caret; i++) {
+    if (formatted[i] === ",") caret++
+  }
+  if (inputType === "deleteContentForward" && formatted[caret] === ",") caret++
+  input.value = formatted
+  input.setSelectionRange(caret, caret)
+  return formatted
+}
+
 function amount(raw = "") {
   const value = raw.trim().replace(/^[$]/, "")
   if (!value) return null
@@ -110,7 +133,10 @@ export function Proceeds() {
                     placeholder={example}
                     value={values[key] ?? ""}
                     aria-invalid={error}
-                    onChange={event => setValues({ ...values, [key]: event.target.value })}
+                    onChange={event => {
+                      const value = formatAmount(event.currentTarget, (event.nativeEvent as InputEvent).inputType)
+                      setValues({ ...values, [key]: value })
+                    }}
                   />
                   {error && (
                     <span className="mt-1 block text-sm text-destructive">
