@@ -28,7 +28,7 @@ export function SiteHeader() {
             loading="eager"
             className="h-auto w-36 max-w-full"
           />
-          <span className="text-xs font-normal text-muted-foreground">
+          <span className="text-xs font-normal text-muted-foreground max-[360px]:text-[11px]">
             Foreclosure options &amp; guidance
           </span>
         </Link>
