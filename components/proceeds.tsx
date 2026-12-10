@@ -27,8 +27,8 @@ function amount(raw = "") {
 }
 
 const costExamples = [
-  { label: "Traditional sale", percent: 6 },
-  { label: "Direct cash sale", percent: 2 },
+  { label: "Traditional sale", percent: 9, assumption: "Includes agent commissions and closing costs." },
+  { label: "Direct cash sale", percent: 0, assumption: "Assumes the buyer pays all standard closing costs." },
 ]
 
 function balance(value: number) {
@@ -135,21 +135,22 @@ export function Proceeds() {
             <details className="mt-4 rounded-xl border border-border p-4 text-sm">
               <summary className="cursor-pointer font-semibold text-primary">What might I keep after selling costs?</summary>
               <p className="mt-3 text-muted-foreground">
-                Both examples use your price of {dollars.format(price)}. Actual offers and fees vary.
+                Both examples use your sale price of {dollars.format(price)} and already deduct
+                the payoff, liens and unpaid taxes you entered.
               </p>
-              {costExamples.map(({ label, percent }) => {
+              {costExamples.map(({ label, percent, assumption }) => {
                 const costs = price * percent / 100
                 return (
                   <div key={label} className="mt-3 border-t border-border pt-3">
                     <p className="font-medium">{label}</p>
-                    <p className="mt-1 text-muted-foreground">{percent}% example costs · {dollars.format(costs)}</p>
+                    <p className="mt-1 text-muted-foreground">Seller costs ({percent}%) · {dollars.format(costs)}</p>
+                    <p className="mt-1 text-muted-foreground">{assumption}</p>
                     <p className="mt-1 text-base font-semibold">Estimated net · {balance(equity - costs)}</p>
                   </div>
                 )
               })}
               <p className="mt-3 text-muted-foreground">
-                The traditional example includes agent fees and closing costs. The direct cash example
-                assumes closing costs only. Repairs and concessions could reduce either amount.
+                Actual offers and fees vary. Check each offer for any extra costs you’d pay.
               </p>
             </details>
           )}
