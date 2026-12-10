@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -10,7 +11,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { mainNav, site } from "@/lib/site"
-import { Menu, Phone, ShieldCheck } from "lucide-react"
+import { Menu, Phone } from "lucide-react"
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
@@ -18,15 +19,17 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
-        <Link href="/" className="flex items-center gap-2" aria-label={`${site.name} home`}>
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <ShieldCheck className="size-5" aria-hidden="true" />
-          </span>
-          <span className="flex flex-col text-base font-semibold leading-tight text-foreground">
-            <span>Home Rescue Texas</span>
-            <span className="text-xs font-normal text-muted-foreground">
-              Foreclosure options &amp; guidance
-            </span>
+        <Link href="/" className="flex min-w-0 flex-col items-start" aria-label={`${site.name} home`}>
+          <Image
+            src="/home-rescue-texas.png"
+            alt={site.name}
+            width={1005}
+            height={294}
+            loading="eager"
+            className="h-auto w-36 max-w-full"
+          />
+          <span className="text-xs font-normal text-muted-foreground">
+            Foreclosure options &amp; guidance
           </span>
         </Link>
 

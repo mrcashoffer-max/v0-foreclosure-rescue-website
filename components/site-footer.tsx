@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ShieldCheck } from "lucide-react"
+import Image from "next/image"
 import { site, footerNav } from "@/lib/site"
 import { counties } from "@/lib/counties"
 
@@ -9,12 +9,13 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4 py-14">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="flex flex-col gap-3 md:col-span-1">
-            <div className="flex items-center gap-2 font-semibold text-foreground">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <ShieldCheck className="size-4" aria-hidden="true" />
-              </span>
-              {site.name}
-            </div>
+            <Image
+              src="/home-rescue-texas.png"
+              alt={site.name}
+              width={1005}
+              height={294}
+              className="h-auto w-48 max-w-full"
+            />
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
               Clear, honest guidance for Texas homeowners facing pre-foreclosure. No pressure, no
               judgment — just options.
