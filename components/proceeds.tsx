@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useState } from "react"
+import { MessageCircle } from "lucide-react"
 import { Input } from "@/components/ui/input"
 
 const dollars = new Intl.NumberFormat("en-US", {
@@ -35,6 +36,40 @@ function balance(value: number) {
   return value < 0 && rounded > 0 ? dollars.format(rounded) + " shortfall" : dollars.format(rounded)
 }
 
+function EquityResult({ price, equity }: { price: number; equity: number }) {
+  const shortfall = equity < 0
+  const debt = price - equity
+  const total = Math.max(price, debt)
+  const covered = Math.min(price, debt)
+  const headline = shortfall ? "Estimated shortfall" : "You could have"
+
+  return (
+    <div className="text-center">
+      <p className="text-sm text-teal-100">{headline}</p>
+      <p className="my-1 text-4xl font-semibold tracking-tight tabular-nums [overflow-wrap:anywhere] sm:text-5xl">
+        {dollars.format(Math.abs(equity))}
+      </p>
+      <p className="text-sm text-teal-100">
+        {shortfall ? "still owed before selling costs" : "in equity before selling costs"}
+      </p>
+      <div aria-hidden="true" className="mt-5 flex h-3 overflow-hidden rounded-full bg-white/60">
+        <div className="shrink-0" style={{ width: `${(covered / total) * 100}%` }} />
+        <div className={shortfall ? "flex-1 bg-amber-300" : "flex-1 bg-teal-300"} />
+      </div>
+      <div className="mt-2 grid grid-cols-2 gap-2 text-left text-sm tabular-nums [overflow-wrap:anywhere]">
+        <div>
+          <span className="text-teal-100">{shortfall ? "Sale price" : "You owe"}</span>
+          <p className="font-medium">{dollars.format(covered)}</p>
+        </div>
+        <div className={shortfall ? "text-right text-amber-300" : "text-right text-teal-300"}>
+          <span>{shortfall ? "Shortfall" : "Your equity"}</span>
+          <p className="font-medium">{dollars.format(Math.abs(equity))}</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function Proceeds() {
   const [values, setValues] = useState<Amounts>({})
   const price = amount(values.price)
@@ -45,7 +80,7 @@ export function Proceeds() {
     return Number.isNaN(value) || (key === "price" && value === 0)
   })
   const ready = price !== null && payoff !== null && liens !== null && invalid.length === 0
-  const equity = ready ? price - payoff - liens : null
+  const equity = ready ? Math.round((price - payoff - liens) * 100) / 100 : null
 
   return (
     <section id="proceeds" className="scroll-mt-16 border-y border-border bg-secondary/50">
@@ -87,14 +122,13 @@ export function Proceeds() {
             })}
           </div>
           <div aria-live="polite" className="mt-5 rounded-2xl bg-teal-950 p-5 text-white">
-            <p className="text-sm text-teal-100">Estimated equity before selling costs</p>
-            {equity === null ? (
-              <p className="mt-1">{invalid.length ? "Check the highlighted amounts." : "Enter all three amounts to see your estimate."}</p>
-            ) : (
+            {equity === null || price === null ? (
               <>
-                <p className="mt-1 text-3xl font-semibold tabular-nums">{balance(equity)}</p>
-                {equity < 0 && <p className="mt-2 text-sm">At this price, the sale wouldn’t cover all your debts.</p>}
+                <p className="text-sm text-teal-100">Estimated equity before selling costs</p>
+                <p className="mt-1">{invalid.length ? "Check the highlighted amounts." : "Enter all three amounts to see your estimate."}</p>
               </>
+            ) : (
+              <EquityResult price={price} equity={equity} />
             )}
           </div>
           {equity !== null && price !== null && (
@@ -119,9 +153,22 @@ export function Proceeds() {
               </p>
             </details>
           )}
-          <div className="mt-5 flex flex-wrap justify-between gap-3 text-sm font-medium text-primary underline underline-offset-4">
+          {equity !== null && (
+            <div className="mt-5 text-center">
+              <p className="text-pretty font-medium">
+                {equity > 0
+                  ? "Want to see how much you could actually walk away with?"
+                  : "Want to talk through your options if the sale won’t cover everything?"}
+              </p>
+              <a href="#consultation" className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 font-medium text-primary-foreground hover:bg-teal-800">
+                <MessageCircle className="size-5" aria-hidden="true" />
+                Talk to Chris
+              </a>
+            </div>
+          )}
+          <div className="mt-4 flex flex-wrap justify-between gap-3 text-sm font-medium text-primary underline underline-offset-4">
             <button type="button" onClick={() => setValues({})}>Clear numbers</button>
-            <a href="#consultation">Talk through the numbers with Chris</a>
+            {equity === null && <a href="#consultation">Talk through the numbers with Chris</a>}
           </div>
         </div>
       </div>
