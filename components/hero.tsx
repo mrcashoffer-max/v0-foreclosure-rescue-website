@@ -31,7 +31,7 @@ export function Hero() {
             with one question, even if you haven’t opened every letter yet.
           </p>
           <div id="advisor" className="mt-5 flex scroll-mt-24 items-center gap-3">
-            <Image src="/chris-scott.png" alt="Chris Scott" width={60} height={60}
+            <Image src="/beige-blazer.jpg" alt="Chris Scott" width={60} height={60}
               className="size-15 rounded-full object-cover md:hidden" priority />
             <p className="max-w-lg text-pretty leading-relaxed text-muted-foreground">
               I’m <Link href="/about" className="font-semibold text-foreground underline underline-offset-4">Chris Scott</Link>,

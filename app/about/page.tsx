@@ -37,7 +37,7 @@ export default function AboutPage() {
           <div className="lg:col-span-2">
             <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card">
               <Image
-                src="/chris-scott.png"
+                src="/charcoal-suit.jpg"
                 alt={`${site.specialist}, Texas foreclosure specialist`}
                 fill
                 priority

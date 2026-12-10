@@ -5,7 +5,7 @@ export function Introduction() {
   return (
     <div className="mx-auto w-full max-w-md">
       <div className="relative hidden overflow-hidden rounded-3xl md:block">
-        <Image src="/chris-scott.png" alt="Chris Scott, Texas real estate investor" width={640} height={640}
+        <Image src="/beige-blazer.jpg" alt="Chris Scott, Texas real estate investor" width={640} height={640}
           priority className="aspect-square w-full object-cover" />
         <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent px-6 pt-20 pb-5 text-white">
           <p className="text-xl font-semibold">Chris Scott</p>
@@ -17,7 +17,7 @@ export function Introduction() {
           <span className="grid size-9 place-items-center rounded-full bg-teal-100"><Play className="size-4 fill-current" aria-hidden /></span>
           Meet Chris in 30 seconds · Silent video
         </summary>
-        <video className="mt-3 aspect-square w-full rounded-xl" poster="/chris-scott.png" controls playsInline preload="none"
+        <video className="mt-3 aspect-square w-full rounded-xl" poster="/beige-blazer.jpg" controls playsInline preload="none"
           aria-label="Introduction to Chris Scott and Home Rescue Texas" src="/meet-chris.mp4" />
         <details className="mt-2 text-sm text-muted-foreground">
           <summary className="cursor-pointer">Read the introduction</summary>
