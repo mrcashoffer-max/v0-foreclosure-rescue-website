@@ -57,7 +57,7 @@ export default function OptionsPage() {
           <div className="mt-12 flex flex-col gap-14">
             {order.map((category) => (
               <div key={category} id={category} className="flex scroll-mt-24 flex-col gap-6">
-                {category === "sell" && <Link href="/#proceeds" className="font-medium text-primary underline">Compare a cash offer with a traditional sale</Link>}
+                {category === "sell" && <Link href="/#proceeds" className="font-medium text-primary underline">Estimate your equity after paying off debts</Link>}
                 <div className="flex flex-col gap-1">
                   <h3 className="text-xl font-semibold text-foreground">
                     {categoryMeta[category].label}
