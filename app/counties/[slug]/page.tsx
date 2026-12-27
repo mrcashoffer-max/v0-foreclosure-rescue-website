@@ -21,7 +21,9 @@ export async function generateMetadata({
   if (!county) return {}
   return {
     title: `${county.name} Foreclosure Help`,
-    description: `Facing foreclosure in ${county.name}? Learn how the sale process works at the ${county.courthouseCity} courthouse and explore your options before the sale date.`,
+    description: county.trusteeSaleVenue
+      ? `Facing foreclosure in ${county.name}? Find the mortgage trustee sale venue, official notice information, and options before the sale date.`
+      : `Facing foreclosure in ${county.name}? Learn how the sale process works at the ${county.courthouseCity} courthouse and explore your options before the sale date.`,
   }
 }
 
@@ -61,8 +63,20 @@ export default async function CountyPage({
             <Card className="flex items-start gap-3 p-5">
               <Building2 className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
               <div>
-                <p className="font-medium">Courthouse location</p>
-                <p className="text-sm text-muted-foreground">{county.courthouseCity}, Texas</p>
+                <p className="font-medium">
+                  {county.trusteeSaleVenue ? "Mortgage trustee sale venue" : "Courthouse location"}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  {county.trusteeSaleVenue ?? `${county.courthouseCity}, Texas`}
+                </p>
+                {county.trusteeNoticeUrl && (
+                  <a
+                    href={county.trusteeNoticeUrl}
+                    className="mt-2 inline-block text-sm font-medium text-primary underline underline-offset-4"
+                  >
+                    Official mortgage foreclosure notices
+                  </a>
+                )}
               </div>
             </Card>
             <Card className="flex items-start gap-3 p-5">
@@ -70,7 +84,9 @@ export default async function CountyPage({
               <div>
                 <p className="font-medium">Sale schedule</p>
                 <p className="text-sm text-muted-foreground">
-                  First Tuesday of each month, 10 a.m.–4 p.m.
+                  {county.trusteeNoticeUrl
+                    ? "Check the posted mortgage trustee sale notice for the exact time and confirm current status with the substitute trustee."
+                    : "First Tuesday of each month, 10 a.m.–4 p.m."}
                 </p>
               </div>
             </Card>

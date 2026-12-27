@@ -4,6 +4,8 @@ export type County = {
   courthouseCity: string
   region: string
   blurb: string
+  trusteeSaleVenue?: string
+  trusteeNoticeUrl?: string
 }
 
 export const counties: County[] = [
@@ -21,7 +23,9 @@ export const counties: County[] = [
     courthouseCity: "Fort Worth",
     region: "Dallas–Fort Worth",
     blurb:
-      "Tarrant County auctions take place at the Tom Vandergriff Civil Courts Building in Fort Worth. Homeowners in Fort Worth, Arlington, Grapevine, and nearby cities have several options to stop a sale or sell before the auction date.",
+      "The Tarrant County Clerk lists the base of the west courthouse steps, 100 W. Weatherford St., Fort Worth, as the mortgage trustee sale venue. Check the posted notice and confirm the time and status with the substitute trustee. Homeowners in Fort Worth, Arlington, Grapevine, and nearby cities have several options to stop a sale or sell before the auction date.",
+    trusteeSaleVenue: "West courthouse steps, 100 W. Weatherford St., Fort Worth, TX",
+    trusteeNoticeUrl: "https://www.tarrantcountytx.gov/en/county-clerk/real-estate-records/foreclosures.html",
   },
   {
     slug: "collin",
@@ -69,7 +73,9 @@ export const counties: County[] = [
     courthouseCity: "Houston",
     region: "Greater Houston",
     blurb:
-      "Harris County is the largest county in Texas, with foreclosure sales held in downtown Houston. Whether you're in Houston, Pasadena, or the surrounding suburbs, early action opens up the most options.",
+      "The Harris County Clerk lists Bayou City Event Center, 9401 Knight Road, Houston, TX 77045, as the mortgage trustee sale venue. Check the posted notice and confirm the time, room, and status with the substitute trustee. Whether you're in Houston, Pasadena, or the surrounding suburbs, early action opens up the most options.",
+    trusteeSaleVenue: "Bayou City Event Center, 9401 Knight Road, Houston, TX 77045",
+    trusteeNoticeUrl: "https://www.cclerk.hctx.net/PublicRecords.aspx",
   },
   {
     slug: "travis",

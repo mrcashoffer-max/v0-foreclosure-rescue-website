@@ -23,8 +23,8 @@ export default function CountiesPage() {
             Local help across Texas
           </h1>
           <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            Foreclosure sales happen at the county level, and every county has its own courthouse
-            and process. Find yours below to learn what to expect and how to act in time.
+            Foreclosure sales happen at the county level, and counties designate their own sale venues
+            and processes. Find yours below to learn what to expect and how to act in time.
           </p>
         </div>
       </section>
@@ -36,23 +36,39 @@ export default function CountiesPage() {
             <div className="grid gap-6 md:grid-cols-2">
               {counties
                 .filter((c) => c.region === region)
-                .map((county) => (
-                  <Link key={county.slug} href={`/counties/${county.slug}`} className="group">
-                    <Card className="flex h-full flex-col gap-3 p-6 transition-shadow hover:shadow-md">
-                      <div className="flex items-center gap-2 text-sm font-medium text-primary">
-                        <MapPin className="size-4" aria-hidden="true" />
-                        {county.name}
-                      </div>
-                      <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-                        {county.blurb}
-                      </p>
-                      <div className="mt-auto flex items-center gap-2 pt-2 text-sm font-medium text-primary">
-                        {county.name} resources
-                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                      </div>
-                    </Card>
-                  </Link>
-                ))}
+                .map((county) => {
+                  const countyCard = (
+                    <Link key={county.slug} href={`/counties/${county.slug}`} className="group">
+                      <Card className="flex h-full flex-col gap-3 p-6 transition-shadow hover:shadow-md">
+                        <div className="flex items-center gap-2 text-sm font-medium text-primary">
+                          <MapPin className="size-4" aria-hidden="true" />
+                          {county.name}
+                        </div>
+                        <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
+                          {county.blurb}
+                        </p>
+                        <div className="mt-auto flex items-center gap-2 pt-2 text-sm font-medium text-primary">
+                          {county.name} resources
+                          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                        </div>
+                      </Card>
+                    </Link>
+                  )
+
+                  if (!county.trusteeNoticeUrl) return countyCard
+
+                  return (
+                    <div key={county.slug} className="flex flex-col gap-2">
+                      {countyCard}
+                      <a
+                        href={county.trusteeNoticeUrl}
+                        className="text-sm font-medium text-primary underline underline-offset-4"
+                      >
+                        {county.name} official mortgage foreclosure notices
+                      </a>
+                    </div>
+                  )
+                })}
             </div>
           </div>
         ))}
